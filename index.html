@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AR Tasty in | Fun Fast Tasty Delicious</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#180b05;color:#fff8e9;font-family:Arial,sans-serif}
+header{background:#100700;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:2px solid #e9a900;gap:12px}
+.logo{font-size:30px;font-weight:bold;color:#ffbd19}
+.logo span{color:white}
+nav a{color:white;text-decoration:none;margin:10px;font-weight:bold}
+.order{background:#169b43;color:white;padding:13px 18px;border-radius:30px;text-decoration:none;font-weight:bold}
+.hero{padding:65px 7%;background:radial-gradient(ellipse at right,#704018,#281004 55%,#160800)}
+.hero h1{font-size:clamp(40px,7vw,72px);margin:0;color:#ffbd19}
+.hero h1 span{color:white}
+.hero p{letter-spacing:3px}
+.hero .tag{font-size:22px;color:#ffe1a0;letter-spacing:0}
+.btn{display:inline-block;background:#ffbd19;color:#241000;padding:14px 25px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:15px}
+.section{padding:35px 5%;max-width:1250px;margin:auto}
+.heading{text-align:center;color:#ffc329;font-family:Georgia,serif;font-size:36px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.cat{background:#fff0cf;color:#281307;border:2px solid #e6ad28;border-radius:14px;padding:17px 8px;text-align:center;font-size:17px;font-weight:bold;cursor:pointer}
+.cat span{display:block;font-size:38px;margin-bottom:8px}
+.cat.active{background:#ffc329}
+.search{width:100%;padding:15px;border-radius:10px;border:1px solid #dba629;font-size:16px;margin:20px 0}
+.menu-section{margin:28px 0;scroll-margin-top:15px}
+.menu-section h3{color:#ffc329;font-size:25px;border-bottom:1px solid #c99522;padding-bottom:12px}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.item{background:#2c160b;border:1px solid #805323;border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.item-name{font-weight:bold}
+.price{color:#ffd05a;font-weight:bold;white-space:nowrap}
+.empty{text-align:center;color:#ffce70;padding:30px}
+footer{text-align:center;background:#100700;padding:30px;color:#f5ce73;border-top:2px solid #d9a51c}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{width:100%}.hero{padding:45px 6%}.heading{font-size:29px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">AR <span>Tasty in</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#categories">Menu</a>
+<a href="#contact">Contact</a>
+</nav>
+<a class="order" href="#contact">WhatsApp Order</a>
+</header>
+
+<section class="hero" id="home">
+<p>WELCOME TO</p>
+<h1>AR <span>Tasty in</span></h1>
+<p class="tag">Good Food. Great Taste.</p>
+<p>FUN FAST TASTY DELICIOUS</p>
+<a class="btn" href="#categories">Explore Our Menu →</a>
+</section>
+
+<section class="section" id="categories">
+<h2 class="heading">Our Special Menu</h2>
+<div class="categories" id="categoryButtons"></div>
+<input class="search" id="search" placeholder="🔍 Search your favourite dish..." oninput="renderMenu()">
+<div id="menuContent"></div>
+</section>
+
+<footer id="contact">
+<h2>AR Tasty in</h2>
+<p>FUN FAST TASTY DELICIOUS</p>
+<p>Good Food. Great Taste. Happy Moments.</p>
+<p>Thank you for visiting us ❤️</p>
+</footer>
+
+<script>
+const menu = [
+{
+name:"Special Pav Bhaji",icon:"🍛",items:[
+["Butter Pav Bhaji",80],
+["Cheese Pav Bhaji",90],
+["Anda Pav",100],
+["Anda Cheese Pav",110],
+["Mushroom Pav",100],
+["Paneer Pav",100],
+["Paneer Cheese Pav",110],
+["Butter Paneer Cheese Pav",120],
+["Chicken Keema Pav",130]
+]},
+{
+name:"Special Rolls",icon:"🥙",items:[
+["Chicken Roll",100],
+["Egg Roll",80],
+["Paneer Roll",100],
+["Mushroom Roll",100]
+]},
+{
+name:"Special Noodles",icon:"🍜",items:[
+["Veg Noodles",80],
+["Gobi Noodles",100],
+["Mushroom Noodles",100],
+["Egg Noodles",100],
+["Chicken Noodles",120],
+["Hakka Chicken Noodles",150],
+["Golden Chicken Noodles",150],
+["All in One Noodles",220]
+]},
+{
+name:"Special Fried Rice",icon:"🍛",items:[
+["Veg Fried Rice",80],
+["Gobi Fried Rice",90],
+["Egg Gobi Fried Rice",130],
+["Egg Mushroom Fried Rice",130],
+["Mushroom Fried Rice",100],
+["Paneer Fried Rice",130],
+["Kaju Fried Rice",130],
+["Kaju Paneer Fried Rice",160],
+["Egg Fried Rice",100],
+["Chicken Fried Rice",120],
+["A-R Special Fried Rice",150],
+["Golden Chicken Fried Rice",150],
+["Dilkhush Fried Rice",220],
+["Hongkong Fried Rice",200],
+["Chicken Finger Fried Rice",200],
+["Mogalai Chicken Fried Rice",200],
+["Dragon Fried Rice",200],
+["Prawn Fried Rice",230],
+["Mutton Fried Rice",250],
+["All in One Fried Rice",250]
+]},
+{
+name:"Special Veg Starters",icon:"🥦",items:[
+["Gobi Manchurian",100],
+["Gobi Chilli",110],
+["Pepper Gobi",140],
+["Paneer Chilli",180],
+["Mushroom Chilli",150]
+]},
+{
+name:"Special Non-Veg Starters",icon:"🍗",items:[
+["Chicken Manchurian",170],
+["Chicken Chilli",190],
+["Pepper Chicken",220],
+["Dragon Chicken",220],
+["Majestic Chicken",220],
+["Chicken 65",220],
+["Lollypop Egg Coating (3 pcs)",190],
+["Lollypop Roast (3 pcs)",170],
+["Lollypop Fry (3 pcs)",190],
+["Leg Roast (2 pcs)",130],
+["Leg Fry (2 pcs)",150],
+["Prawn Manchuria",250],
+["Chicken 555",240],
+["Yoga Chicken",240]
+]}
+];
+
+let selected = "All";
+
+function makeButtons(){
+ const el=document.getElementById("categoryButtons");
+ el.innerHTML="";
+ ["All",...menu.map(x=>x.name)].forEach(name=>{
+  const b=document.createElement("button");
+  b.className="cat"+(selected===name?" active":"");
+  const group=menu.find(x=>x.name===name);
+  b.innerHTML=group?`<span>${group.icon}</span>${name}`:`<span>🍽️</span>All Menu`;
+  b.onclick=()=>{selected=name;makeButtons();renderMenu()};
+  el.appendChild(b);
+ });
+}
+
+function renderMenu(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const el=document.getElementById("menuContent");
+ el.innerHTML="";
+ let count=0;
+
+ menu.forEach(group=>{
+  if(selected!=="All" && selected!==group.name)return;
+  const matches=group.items.filter(item=>item[0].toLowerCase().includes(query));
+  if(!matches.length)return;
+  count+=matches.length;
+
+  const section=document.createElement("div");
+  section.className="menu-section";
+  const title=document.createElement("h3");
+  title.textContent=group.icon+" "+group.name;
+  section.appendChild(title);
+
+  const grid=document.createElement("div");
+  grid.className="items";
+  matches.forEach(item=>{
+   const card=document.createElement("div");
+   card.className="item";
+   const name=document.createElement("span");
+   name.className="item-name";
+   name.textContent=item[0];
+   const price=document.createElement("span");
+   price.className="price";
+   price.textContent="₹"+item[1];
+   card.append(name,price);
+   grid.appendChild(card);
+  });
+  section.appendChild(grid);
+  el.appendChild(section);
+ });
+ if(!count)el.innerHTML='<div class="empty">No dishes found.</div>';
+}
+
+makeButtons();
+renderMenu();
+</script>
+</body>
+</html>
